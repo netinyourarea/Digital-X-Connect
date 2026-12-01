@@ -1,0 +1,7 @@
+- [x] Establish telecom design tokens and shared navigation/footer.
+- [x] Reduce the main navigation to five pages; company approach lives in About, FAQs in Contact, legal pages footer-only.
+- [x] Rebuild the visual direction: slate/emerald palette, tabular speed figures, telemetry badges, single header CTA.
+- [x] Use a different image in every section; all 11 assets used exactly once.
+- [x] Add ISP modules: address checker, tier comparison, Last Mile Guarantee, speed matrix, Wi-Fi 6 specs, channel lineup search, Cloud DVR, community roadmap, training/support, grouped FAQ, live-validated enquiry form.
+- [x] Remove Lovable (folder, dependency, error reporting, analytics copy) and convert to a SPA (TanStack Start SPA mode, static build in dist/client).
+- [x] Verify tests (11/11), no horizontal scroll at 949px, 390px and 1440px.
