@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
       "Home",
-      "Independent internet and cable TV for modern homes. Explore Northline Connect services and ask about availability in your area.",
+      "Independent internet and cable TV for modern homes. Explore Digitalx Connects services and ask about availability in your area.",
     ),
   component: Index,
 });

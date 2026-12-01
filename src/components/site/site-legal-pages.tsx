@@ -9,7 +9,7 @@ export function PrivacyPolicyPage() {
       <header className="legal-heading">
         <SectionEyebrow>INFORMATION &amp; PRIVACY</SectionEyebrow>
         <h1 className="display-heading">Privacy policy</h1>
-        <p>How Northline Connect handles information shared through this website.</p>
+        <p>How Digitalx Connects handles information shared through this website.</p>
         <p className="legal-updated">Last updated: [Add date]</p>
         <p className="legal-draft-note">Editable draft: review this policy against your actual business practices and contact details before publishing.</p>
       </header>
@@ -30,16 +30,16 @@ export function TermsPage() {
       <header className="legal-heading">
         <SectionEyebrow>SERVICE INFORMATION</SectionEyebrow>
         <h1 className="display-heading">Terms &amp; conditions</h1>
-        <p>Terms for using the Northline Connect website and asking about service.</p>
+        <p>Terms for using the Digitalx Connects website and asking about service.</p>
         <p className="legal-updated">Effective date: [Add date]</p>
         <p className="legal-draft-note">Editable draft: have these terms reviewed and complete all business-specific details before publishing.</p>
       </header>
       <div className="legal-content">
-        <section><h2>Using this website</h2><p>You may use this website to learn about Northline Connect and call us with questions about internet or cable TV services. Please provide accurate information when you call and do not misuse the site or interfere with its operation.</p></section>
-        <section><h2>Service availability</h2><p>Services, equipment, channel line-ups and connection options may vary by location. Information on this website is general and does not confirm that a service is available at a particular address. Availability and service details must be confirmed with Northline Connect.</p></section>
+        <section><h2>Using this website</h2><p>You may use this website to learn about Digitalx Connects and call us with questions about internet or cable TV services. Please provide accurate information when you call and do not misuse the site or interfere with its operation.</p></section>
+        <section><h2>Service availability</h2><p>Services, equipment, channel line-ups and connection options may vary by location. Information on this website is general and does not confirm that a service is available at a particular address. Availability and service details must be confirmed with Digitalx Connects.</p></section>
         <section><h2>Service agreements and charges</h2><p>This website does not state prices, speeds, packages, installation charges or service guarantees. Any applicable service details, charges and terms should be provided to you separately before you agree to a service. Add your applicable service agreement terms here: [Add business terms].</p></section>
         <section><h2>Calls and communications</h2><p>Calling us does not create a service agreement. Service details and terms are confirmed with you before you agree to a service.</p></section>
-        <section><h2>Third-party services and content</h2><p>Some services or content may be provided by third parties and can be subject to their separate terms. Northline Connect does not claim an affiliation with any third-party provider through this website. Confirm the applicable details before using a third-party service.</p></section>
+        <section><h2>Third-party services and content</h2><p>Some services or content may be provided by third parties and can be subject to their separate terms. Digitalx Connects does not claim an affiliation with any third-party provider through this website. Confirm the applicable details before using a third-party service.</p></section>
         <section><h2>Website information</h2><p>We aim to keep website information clear and current, but details may change. Contact us to confirm current service availability and channel information. Add any business-specific limitations and governing-law terms here: [Complete after review].</p></section>
         <section><h2>Contact</h2><p>Questions about these terms can be directed to us on <a href={COMPANY.phoneHref}>{COMPANY.phone}</a>. See the <Link to="/privacy-policy">Privacy Policy</Link> for information about how we handle information you share.</p></section>
       </div>

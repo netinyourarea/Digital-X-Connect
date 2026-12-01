@@ -252,7 +252,7 @@ export function GatewaySpecs() {
 /* ---------- Cable TV ---------- */
 
 const channels = [
-  { name: "Northline Sports 1", category: "Sports", hd: true },
+  { name: "Digitalx Sports 1", category: "Sports", hd: true },
   { name: "Gridiron Network", category: "Sports", hd: true },
   { name: "Match Day Live", category: "Sports", hd: true },
   { name: "Daily Report 24", category: "News", hd: true },
@@ -485,7 +485,7 @@ const statItems = [
 
 export function StatsBand({ items = statItems }: { items?: string[][] }) {
   return (
-    <section className="stats-band" aria-label="Northline by the numbers">
+    <section className="stats-band" aria-label="Digitalx by the numbers">
       <ul className="stats-band-inner site-container">
         {items.map(([value, label]) => (
           <li key={label}><strong className="num">{value}</strong><span>{label}</span></li>
@@ -504,11 +504,11 @@ const whyItems = [
   { icon: Home, title: "No lock-in", body: "No contract and no equipment rental fees. Stay because it works." },
 ];
 
-export function WhyNorthline() {
+export function WhyDigitalx() {
   return (
     <section className="why site-container" aria-labelledby="why-heading">
       <div className="why-head">
-        <SectionEyebrow>WHY NORTHLINE CONNECT</SectionEyebrow>
+        <SectionEyebrow>WHY DIGITALX CONNECTS</SectionEyebrow>
         <h2 className="section-heading" id="why-heading">Built like a utility. Run like a neighbour.</h2>
       </div>
       <div className="why-grid">

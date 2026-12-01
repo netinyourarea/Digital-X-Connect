@@ -1,5 +1,5 @@
 export const COMPANY = {
-  name: "Northline Connect",
+  name: "Digitalx Connects",
   phone: "(833) 201-3846",
   phoneHref: "tel:+18332013846",
   address: "[Add business address]",

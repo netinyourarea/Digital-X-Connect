@@ -1,6 +1,6 @@
-# Northline Connect
+# Digitalx Connects
 
-Marketing site for Northline Connect, an independent home internet and cable TV provider.
+Marketing site for Digitalx Connects, an independent home internet and cable TV provider.
 Built as a single-page application with TanStack Start (SPA mode), React 19 and Tailwind CSS v4.
 
 ```sh

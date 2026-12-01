@@ -12,7 +12,7 @@ import {
   SpeedGuide,
   StatsBand,
   Values,
-  WhyNorthline,
+  WhyDigitalx,
   ChannelLineup,
   CommunityRoadmap,
   DvrBreakdown,
@@ -50,7 +50,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="signal-strip" aria-label="Northline services">
+      <section className="signal-strip" aria-label="Digitalx services">
         <div className="signal-strip-inner site-container">
           <span className="signal-strip-label">THE HOME CONNECTION, COVERED</span>
           <span><Wifi aria-hidden="true" /> INTERNET</span>
@@ -100,7 +100,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <WhyNorthline />
+      <WhyDigitalx />
 
       <TierComparison />
 
@@ -135,7 +135,7 @@ export function AboutPage() {
           <figcaption><span>01 / BEHIND THE CONNECTION</span><span>Networks meet real homes</span></figcaption>
         </figure>
         <div className="about-hero-copy">
-          <SectionEyebrow>ABOUT NORTHLINE CONNECT</SectionEyebrow>
+          <SectionEyebrow>ABOUT DIGITALX CONNECTS</SectionEyebrow>
           <span className="page-index">FIELD NOTE 02 / PEOPLE FIRST</span>
           <h1 className="display-heading">Better connected. Better understood.</h1>
           <p>{COMPANY.name} is an independent internet and cable TV provider. We help households make sense of the options that may be available where they live.</p>
@@ -329,7 +329,7 @@ export function ContactPage() {
       <section className="contact-page">
         <div className="contact-page-inner site-container">
           <div className="contact-copy">
-            <SectionEyebrow>CONTACT NORTHLINE</SectionEyebrow>
+            <SectionEyebrow>CONTACT DIGITALX</SectionEyebrow>
             <span className="page-index">OPEN CHANNEL / 05</span>
             <h1 className="display-heading">Let’s talk. Give us a call.</h1>
             <p>Call to ask about internet, cable TV or service availability. Give us your address and our team will walk you through the next steps.</p>

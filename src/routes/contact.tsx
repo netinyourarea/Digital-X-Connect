@@ -5,7 +5,7 @@ import { SiteFrame } from "@/components/site/site-shell";
 import { pageHead } from "@/components/site/site-meta";
 
 export const Route = createFileRoute("/contact")({
-  head: () => pageHead("Contact", "Contact Northline Connect to ask about internet, cable TV or service availability at your address."),
+  head: () => pageHead("Contact", "Contact Digitalx Connects to ask about internet, cable TV or service availability at your address."),
   component: ContactRoute,
 });
 

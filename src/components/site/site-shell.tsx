@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, Radio, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { COMPANY, NAVIGATION } from "@/components/site/site-data";
@@ -20,10 +20,10 @@ export function SiteFrame({ children }: { children: ReactNode }) {
 function BrandLockup({ footer = false }: { footer?: boolean }) {
   return (
     <Link className={`brand-lockup${footer ? " brand-lockup--footer" : ""}`} to="/" aria-label={`${COMPANY.name} home`}>
-      <span className="brand-mark"><Radio aria-hidden="true" /></span>
+      <img alt="" aria-hidden="true" className="brand-logo" height="42" src="/logo.svg" width="42" />
       <span className="brand-wordmark">
         <strong>{COMPANY.name}</strong>
-        <small>INDEPENDENT HOME NETWORK</small>
+        <small>CONNECTING EVERY HOME</small>
       </span>
     </Link>
   );

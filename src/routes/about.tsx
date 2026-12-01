@@ -5,7 +5,7 @@ import { SiteFrame } from "@/components/site/site-shell";
 import { pageHead } from "@/components/site/site-meta";
 
 export const Route = createFileRoute("/about")({
-  head: () => pageHead("About us", "Learn about Northline Connect, an independent internet and cable TV provider focused on clear guidance and household connectivity."),
+  head: () => pageHead("About us", "Learn about Digitalx Connects, an independent internet and cable TV provider focused on clear guidance and household connectivity."),
   component: AboutRoute,
 });
 

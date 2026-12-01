@@ -20,7 +20,7 @@ function NotFoundComponent() {
   return (
     <SiteFrame>
       <section className="not-found-page site-container">
-        <p className="eyebrow">NORTHLINE CONNECT</p>
+        <p className="eyebrow">DIGITALX CONNECTS</p>
         <h1>That page isn’t connected.</h1>
         <p>The address may have changed. Return to the home page to find internet and TV services.</p>
         <Button asChild>
@@ -73,18 +73,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Northline Connect | Internet & Cable TV" },
+      { title: "Digitalx Connects | Internet & Cable TV" },
       {
         name: "description",
-        content: "Independent internet and cable TV services from Northline Connect.",
+        content: "Independent internet and cable TV services from Digitalx Connects.",
       },
-      { name: "author", content: "Northline Connect" },
-      { property: "og:title", content: "Northline Connect | Internet & Cable TV" },
+      { name: "author", content: "Digitalx Connects" },
+      { property: "og:title", content: "Digitalx Connects | Internet & Cable TV" },
       {
         property: "og:description",
-        content: "Independent internet and cable TV services from Northline Connect.",
+        content: "Independent internet and cable TV services from Digitalx Connects.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://digitalxconnects.com/apple-touch-icon.png" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
@@ -95,7 +96,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
