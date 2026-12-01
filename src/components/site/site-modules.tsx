@@ -108,14 +108,12 @@ const tiers = [
     tag: "Symmetrical",
     speed: "1,000",
     unit: "Mbps up & down",
-    price: "$79",
     rows: [
-      ["Service", "$79.00"],
-      ["Gateway (Wi-Fi 6, included)", "$0.00"],
-      ["Installation", "$0.00"],
+      ["Speed", "1,000 Mbps up & down"],
+      ["Gateway", "Wi-Fi 6, included"],
+      ["Contract", "None"],
       ["Data cap", "None"],
     ],
-    total: "$79 / month",
     featured: true,
   },
   {
@@ -123,14 +121,12 @@ const tiers = [
     tag: "Streaming & work",
     speed: "300",
     unit: "Mbps down · 30 up",
-    price: "$49",
     rows: [
-      ["Service", "$49.00"],
-      ["Gateway (Wi-Fi 6, included)", "$0.00"],
-      ["Installation", "$0.00"],
+      ["Speed", "300 Mbps down · 30 up"],
+      ["Gateway", "Wi-Fi 6, included"],
+      ["Contract", "None"],
       ["Data cap", "None"],
     ],
-    total: "$49 / month",
     featured: false,
   },
 ];
@@ -139,9 +135,9 @@ export function TierComparison() {
   return (
     <section className="tiers site-container" aria-labelledby="tiers-heading">
       <div className="tiers-head">
-        <SectionEyebrow>TRANSPARENT PRICING</SectionEyebrow>
-        <h2 className="section-heading" id="tiers-heading">Two tiers. The price you see is the price you pay.</h2>
-        <p>No equipment rental fees. No contract lock-in. Example pricing shown — confirmed for your address.</p>
+        <SectionEyebrow>COMPARE THE TIERS</SectionEyebrow>
+        <h2 className="section-heading" id="tiers-heading">Two tiers. Nothing hidden.</h2>
+        <p>No equipment rental fees. No contract lock-in. Plan details are confirmed for your address.</p>
       </div>
       <div className="tier-grid">
         {tiers.map((tier) => (
@@ -156,7 +152,6 @@ export function TierComparison() {
                 <div key={label}><dt>{label}</dt><dd className="num">{value}</dd></div>
               ))}
             </dl>
-            <p className="tier-total num">{tier.total}</p>
             <ul className="tier-promises">
               <li>No hidden equipment rental fees</li>
               <li>No contract lock-in — cancel any time</li>
@@ -277,7 +272,7 @@ const gatewaySpecs = [
   ["Coverage", "Whole-home mesh, add nodes as needed"],
   ["Latency", "Under 10 ms to our core network"],
   ["Ports", "4 × 1 GbE + 1 × 2.5 GbE"],
-  ["Rental fee", "$0 — included with service"],
+  ["Equipment", "Included with service"],
 ];
 
 export function GatewaySpecs() {
@@ -458,7 +453,7 @@ const faqGroups = [
   {
     topic: "Billing",
     items: [
-      { question: "Are there equipment rental fees?", answer: "No. The Wi-Fi 6 gateway is included with service, and your monthly price is itemised before you commit." },
+      { question: "Are there equipment rental fees?", answer: "No. The Wi-Fi 6 gateway is included with service, and everything is itemised before you commit." },
       { question: "Is there a contract?", answer: "No contract lock-in. You can change or cancel your service at any time." },
     ],
   },
