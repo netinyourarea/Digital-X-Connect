@@ -13,6 +13,7 @@ import { ArrowRight, Radio } from "lucide-react";
 
 import appCss from "../styles.css?url";
 import { Button } from "@/components/ui/button";
+import { CallPopup } from "@/components/site/site-call-popup";
 import { SiteFrame } from "@/components/site/site-shell";
 
 function NotFoundComponent() {
@@ -124,6 +125,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      <CallPopup />
     </QueryClientProvider>
   );
 }

@@ -2176,3 +2176,26 @@
   .why-grid, .packs-grid, .bundle-inner { grid-template-columns: minmax(0, 1fr); }
   .speed-row { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
 }
+
+/* ---------- Call popup ---------- */
+.call-popup {
+  width: min(calc(100vw - 2rem), 28rem);
+  padding: 2rem 1.6rem 1.6rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.8rem;
+  text-align: center;
+  border: 0;
+  border-top: 4px solid var(--accent);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+.call-popup-icon { width: 3.2rem; aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; color: var(--accent-foreground); background: var(--accent); }
+.call-popup-icon svg { width: 1.5rem; height: 1.5rem; }
+.call-popup-title { margin: 0; color: var(--primary-foreground); font-family: var(--font-site-display); font-size: 1.8rem; line-height: 1.1; text-align: center; }
+.call-popup-text { margin: 0; color: color-mix(in oklab, var(--primary-foreground) 85%, transparent); font-size: 0.95rem; line-height: 1.5; }
+.call-popup-number { font-family: var(--font-site-display); font-size: clamp(1.9rem, 8vw, 2.4rem); font-weight: 800; color: var(--accent); text-decoration: none; font-variant-numeric: tabular-nums; }
+.call-popup-cta { width: 100%; color: var(--accent-foreground); background: var(--accent); font-weight: 850; }
+.call-popup-cta:hover { background: color-mix(in oklab, var(--accent) 88%, white); }
+.call-popup-trust { margin: 0; font-size: 0.72rem; opacity: 0.8; }
+.call-popup > button { color: var(--primary-foreground); }
