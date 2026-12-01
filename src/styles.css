@@ -362,8 +362,8 @@
 }
 
 .home-hero-inner {
-  min-height: 39rem;
-  padding-block: 4.3rem;
+  min-height: 36rem;
+  padding-block: 1.5rem 4.3rem;
   display: grid;
   grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
   align-items: center;
@@ -1676,7 +1676,7 @@
 
   .home-hero-inner {
     min-height: unset;
-    padding-block: 3.3rem 3.8rem;
+    padding-block: 1.25rem 3.8rem;
     gap: 2rem;
   }
 
