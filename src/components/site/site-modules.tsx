@@ -1,5 +1,4 @@
-import { useId, useMemo, useState, type FormEvent } from "react";
-import { Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
 import {
   ArrowRight,
   Cloud,
@@ -8,7 +7,7 @@ import {
   HardHat,
   Headphones,
   Home,
-  MapPin,
+  Phone,
   Search,
   Smartphone,
   Tv,
@@ -17,9 +16,8 @@ import {
 } from "lucide-react";
 
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { SectionEyebrow } from "@/components/site/site-shared";
+import { CallButton, SectionEyebrow } from "@/components/site/site-shared";
 
 /* ---------- Telemetry badges ---------- */
 
@@ -48,57 +46,13 @@ export function NetworkStatusBadge() {
 
 /* ---------- Home ---------- */
 
-export function AddressChecker() {
-  const id = useId();
-  const [address, setAddress] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [result, setResult] = useState<string | null>(null);
-
-  function validate(value: string) {
-    const trimmed = value.trim();
-    if (trimmed.length < 5) return "Enter a street address or postal code (at least 5 characters).";
-    if (!/\d/.test(trimmed)) return "Include a street number or postal code digits.";
-    return null;
-  }
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const message = validate(address);
-    setError(message);
-    setResult(message ? null : address.trim());
-  }
-
+export function CallToCheck() {
   return (
-    <form className="address-checker" noValidate onSubmit={handleSubmit}>
-      <label htmlFor={id}><MapPin aria-hidden="true" /> Check serviceability</label>
-      <div className="address-checker-row">
-        <Input
-          aria-describedby={error ? `${id}-error` : undefined}
-          aria-invalid={Boolean(error)}
-          autoComplete="street-address"
-          id={id}
-          onChange={(event) => {
-            setAddress(event.currentTarget.value);
-            if (error) setError(validate(event.currentTarget.value));
-          }}
-          placeholder="Street address or postal code"
-          value={address}
-        />
-        <Button type="submit">Check <ArrowRight aria-hidden="true" /></Button>
-      </div>
-      {error ? <p className="field-error" id={`${id}-error`} role="alert">{error}</p> : null}
-      {result ? (
-        <p className="address-result" role="status">
-          <span aria-hidden="true" className="tele-dot" />
-          <span>
-            <strong>Preliminary match for {result}.</strong> Fiber and cable options may be available. Our team confirms
-            the exact service at your address — <Link to="/contact">send an enquiry</Link>.
-          </span>
-        </p>
-      ) : (
-        <p className="address-hint">Demonstration checker. Final availability is confirmed by our team.</p>
-      )}
-    </form>
+    <div className="address-checker">
+      <p className="address-checker-title"><Phone aria-hidden="true" /> Check serviceability by phone</p>
+      <p className="address-hint">Give our team your address and they will confirm what is available while you are on the line.</p>
+      <CallButton className="button-contrast" size="lg" />
+    </div>
   );
 }
 
@@ -260,7 +214,7 @@ export function SpeedMatrix() {
           <strong>{rec.plan}</strong>
           <span className="matrix-speed num">{rec.speed}</span>
           <p>{rec.note}</p>
-          <Button asChild size="sm"><Link to="/contact">Ask about this plan <ArrowRight aria-hidden="true" /></Link></Button>
+          <CallButton size="sm" />
         </div>
       </div>
     </section>
@@ -502,5 +456,189 @@ export function FaqGroups() {
         ))}
       </Accordion>
     </div>
+  );
+}
+
+/* ---------- Extra sections ---------- */
+
+export function CallBand({ eyebrow = "SPEAK TO A REAL PERSON", heading = "Call us. We pick up." }: { eyebrow?: string; heading?: string }) {
+  return (
+    <section className="cta-band">
+      <div className="cta-band-inner site-container">
+        <div>
+          <SectionEyebrow>{eyebrow}</SectionEyebrow>
+          <h2>{heading}</h2>
+          <p>Internet, cable TV or both — one call is all it takes to check your address and get started.</p>
+        </div>
+        <CallButton className="button-contrast" size="lg" />
+      </div>
+    </section>
+  );
+}
+
+const statItems = [
+  ["99.98%", "Network reliability"],
+  ["1,000", "Mbps symmetrical fiber"],
+  ["200+", "HD channels"],
+  ["2 hr", "Arrival windows"],
+];
+
+export function StatsBand({ items = statItems }: { items?: string[][] }) {
+  return (
+    <section className="stats-band" aria-label="Northline by the numbers">
+      <ul className="stats-band-inner site-container">
+        {items.map(([value, label]) => (
+          <li key={label}><strong className="num">{value}</strong><span>{label}</span></li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+const whyItems = [
+  { icon: Wifi, title: "Fiber that keeps up", body: "Symmetrical speeds so uploads, calls and cloud backups never fight your downloads." },
+  { icon: Tv, title: "Cable TV that fits", body: "Sports, news, entertainment and premium HD, with Cloud DVR for every room." },
+  { icon: Headphones, title: "People on the phone", body: "Call and talk to a real person, not a menu. Most questions are settled in one call." },
+  { icon: HardHat, title: "Tidy installs", body: "Scheduled two-hour windows and clean internal fiber routing." },
+  { icon: Cloud, title: "Zero data caps", body: "Stream, game and download without watching a meter." },
+  { icon: Home, title: "No lock-in", body: "No contract and no equipment rental fees. Stay because it works." },
+];
+
+export function WhyNorthline() {
+  return (
+    <section className="why site-container" aria-labelledby="why-heading">
+      <div className="why-head">
+        <SectionEyebrow>WHY NORTHLINE CONNECT</SectionEyebrow>
+        <h2 className="section-heading" id="why-heading">Built like a utility. Run like a neighbour.</h2>
+      </div>
+      <div className="why-grid">
+        {whyItems.map((item) => (
+          <article key={item.title}>
+            <item.icon aria-hidden="true" />
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function BundleSection() {
+  return (
+    <section className="bundle">
+      <div className="bundle-inner site-container">
+        <div>
+          <SectionEyebrow>INTERNET + CABLE TV</SectionEyebrow>
+          <h2 className="section-heading">One provider. One call. One bill to understand.</h2>
+          <p>Bring fiber internet and cable TV together and deal with a single team for setup, support and moves.</p>
+        </div>
+        <ul className="bundle-list">
+          <li>One installation visit for both services</li>
+          <li>Wi-Fi 6 gateway and TV equipment set up together</li>
+          <li>Cloud DVR and streaming apps on the same connection</li>
+          <li>One phone number for support — <CallButton size="sm" variant="outline" /></li>
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+const getStarted = [
+  { title: "Call us", body: "Ring the number below and give us your address." },
+  { title: "We confirm service", body: "We check what is available and talk through your options." },
+  { title: "Pick your install window", body: "Choose a two-hour arrival window that suits you." },
+  { title: "Get connected", body: "A technician installs, tests every room and walks you through it." },
+];
+
+export function GetStarted() {
+  return (
+    <section className="get-started site-container" aria-labelledby="get-started-heading">
+      <div className="last-mile-head">
+        <SectionEyebrow>HOW TO GET STARTED</SectionEyebrow>
+        <h2 className="section-heading" id="get-started-heading">Four steps, one phone call.</h2>
+      </div>
+      <ol className="last-mile-list">
+        {getStarted.map((step, index) => (
+          <li key={step.title}>
+            <span className="last-mile-index num">{String(index + 1).padStart(2, "0")}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+const speedGuide = [
+  ["Video calls & browsing", "25–50 Mbps", "Everyday ultra"],
+  ["4K streaming on several screens", "100–200 Mbps", "Everyday ultra"],
+  ["Working from home with cloud tools", "300 Mbps", "Everyday ultra"],
+  ["Gaming, large uploads, smart homes", "500+ Mbps", "Gigabit fiber"],
+  ["Big households, everything at once", "1,000 Mbps", "Gigabit fiber"],
+];
+
+export function SpeedGuide() {
+  return (
+    <section className="speed-guide site-container" aria-labelledby="speed-guide-heading">
+      <div className="matrix-head">
+        <SectionEyebrow>WHAT SPEED DOES WHAT</SectionEyebrow>
+        <h2 className="section-heading" id="speed-guide-heading">Speeds, in plain language.</h2>
+      </div>
+      <div className="speed-table" role="table" aria-label="Speed guide">
+        {speedGuide.map(([use, speed, plan]) => (
+          <div className="speed-row" key={use} role="row">
+            <span role="cell">{use}</span>
+            <span className="num" role="cell">{speed}</span>
+            <span role="cell">{plan}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+const interestPacks = [
+  { title: "The sports fan", body: "Live games, replays and highlights across national and local sports channels." },
+  { title: "The news follower", body: "Round-the-clock national, world and local news." },
+  { title: "The movie night crew", body: "Premium HD cinema and series channels, with Cloud DVR to catch what you missed." },
+  { title: "The whole family", body: "Kids, family and documentary programming for every age." },
+];
+
+export function InterestPacks() {
+  return (
+    <section className="packs site-container" aria-labelledby="packs-heading">
+      <div className="matrix-head">
+        <SectionEyebrow>TV FOR EVERY HOUSEHOLD</SectionEyebrow>
+        <h2 className="section-heading" id="packs-heading">Find the lineup that suits you.</h2>
+      </div>
+      <div className="packs-grid">
+        {interestPacks.map((item) => (
+          <article key={item.title}><h3>{item.title}</h3><p>{item.body}</p></article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Values() {
+  const values = [
+    ["Reliable first", "We measure ourselves on uptime, not slogans."],
+    ["Plain talk", "Clear answers, no jargon, no runaround."],
+    ["Local roots", "Local crews, local investment, local accountability."],
+  ];
+  return (
+    <section className="commitments site-container" aria-labelledby="values-heading">
+      <div className="commitments-head">
+        <SectionEyebrow>WHAT WE STAND FOR</SectionEyebrow>
+        <h2 className="section-heading" id="values-heading">Three promises we keep.</h2>
+      </div>
+      <div className="commitments-grid">
+        {values.map(([title, body]) => (
+          <article key={title}><h3>{title}</h3><p>{body}</p></article>
+        ))}
+      </div>
+    </section>
   );
 }

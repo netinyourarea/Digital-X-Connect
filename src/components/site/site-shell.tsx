@@ -4,6 +4,7 @@ import { ArrowUpRight, Menu, Radio, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { COMPANY, NAVIGATION } from "@/components/site/site-data";
+import { CallButton } from "@/components/site/site-shared";
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   return (
@@ -53,11 +54,7 @@ function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <Button asChild className="site-nav-contact" size="sm">
-              <Link to="/contact" onClick={() => setMenuOpen(false)}>
-                Ask about service <ArrowUpRight />
-              </Link>
-            </Button>
+            <CallButton className="site-nav-contact" onClick={() => setMenuOpen(false)} size="sm" />
           </nav>
           <Button
             aria-expanded={menuOpen}
@@ -98,8 +95,7 @@ function SiteFooter() {
           <div className="footer-column">
             <h2>Contact</h2>
             <ul>
-              <li><span>{COMPANY.phone}</span></li>
-              <li><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+              <li><a href={COMPANY.phoneHref}>{COMPANY.phone}</a></li>
               <li><span>{COMPANY.address}</span></li>
             </ul>
           </div>

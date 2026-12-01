@@ -1,11 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Cable, Headphones, House, MonitorPlay, Radio, Wifi } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { COMPANY } from "@/components/site/site-data";
-import { ArrowLink, EnquiryForm, SectionEyebrow, WhatsAppAction } from "@/components/site/site-shared";
+import { ArrowLink, CallButton, SectionEyebrow } from "@/components/site/site-shared";
 import {
-  AddressChecker,
+  BundleSection,
+  CallBand,
+  CallToCheck,
+  GetStarted,
+  InterestPacks,
+  SpeedGuide,
+  StatsBand,
+  Values,
+  WhyNorthline,
   ChannelLineup,
   CommunityRoadmap,
   DvrBreakdown,
@@ -29,7 +36,7 @@ export function HomePage() {
             <SectionEyebrow>INDEPENDENT INTERNET &amp; CABLE TV</SectionEyebrow>
             <h1 className="display-heading">Connection belongs in the background.</h1>
             <p>So your day can take the foreground. Explore home internet and cable TV, then start with what is available at your address.</p>
-            <AddressChecker />
+            <CallToCheck />
             <TelemetryBadges items={["99.98% Network Reliability", "Symmetrical Fiber Up/Down", "Zero Data Caps"]} tone="dark" />
             <div className="hero-actions">
               <ArrowLink to="/internet">Explore internet</ArrowLink>
@@ -51,6 +58,8 @@ export function HomePage() {
           <span><Headphones aria-hidden="true" /> REAL SUPPORT</span>
         </div>
       </section>
+
+      <StatsBand />
 
       <section className="home-services site-container">
         <div className="home-services-intro">
@@ -91,14 +100,20 @@ export function HomePage() {
         </div>
       </section>
 
+      <WhyNorthline />
+
       <TierComparison />
 
+      <BundleSection />
+
       <LastMileGuarantee />
+
+      <GetStarted />
 
       <section className="cta-band">
         <div className="cta-band-inner site-container">
           <div><SectionEyebrow>LET’S FIND YOUR FIT</SectionEyebrow><h2>Start with where you live.</h2><p>Ask about internet, cable TV or both. We’ll begin with the options for your area.</p></div>
-          <Button asChild className="button-contrast" size="lg"><Link to="/contact">Talk with Northline <ArrowUpRight /></Link></Button>
+          <CallButton className="button-contrast" size="lg" />
         </div>
       </section>
     </>
@@ -124,7 +139,7 @@ export function AboutPage() {
           <span className="page-index">FIELD NOTE 02 / PEOPLE FIRST</span>
           <h1 className="display-heading">Better connected. Better understood.</h1>
           <p>{COMPANY.name} is an independent internet and cable TV provider. We help households make sense of the options that may be available where they live.</p>
-          <div className="hero-actions"><Button asChild><Link to="/contact">Start a conversation <ArrowRight /></Link></Button></div>
+          <div className="hero-actions"><CallButton size="lg" /></div>
         </div>
       </section>
 
@@ -165,6 +180,8 @@ export function AboutPage() {
         </div>
       </section>
 
+      <Values />
+
       <CommunityRoadmap />
 
       <SupportCommitment />
@@ -172,7 +189,7 @@ export function AboutPage() {
       <section className="about-next">
         <div className="about-next-inner site-container">
           <p>Have a question about your home?</p>
-          <Button asChild className="button-contrast" size="lg"><Link to="/contact">Let’s talk <ArrowRight /></Link></Button>
+          <CallButton className="button-contrast" size="lg" />
         </div>
       </section>
     </>
@@ -189,7 +206,7 @@ export function InternetPage() {
           <h1 className="display-heading">Room to work, play and find your flow.</h1>
           <TelemetryBadges items={["1,000 Mbps symmetrical", "< 10 ms latency", "Zero data caps"]} />
           <p>From the first video call to the last episode, ask about a home internet connection for the ways you use your space.</p>
-          <div className="hero-actions"><Button asChild size="lg"><Link to="/contact">Check availability <ArrowRight /></Link></Button></div>
+          <div className="hero-actions"><CallButton size="lg" /></div>
           <p className="availability-note">Service and package details depend on your location and are confirmed directly with you.</p>
         </div>
         <figure className="internet-hero-image photo-frame">
@@ -219,6 +236,8 @@ export function InternetPage() {
 
       <SpeedMatrix />
 
+      <SpeedGuide />
+
       <GatewaySpecs />
 
       <section className="internet-flow site-container">
@@ -230,12 +249,7 @@ export function InternetPage() {
         </div>
       </section>
 
-      <section className="enquiry-section">
-        <div className="enquiry-section-inner site-container">
-          <div className="enquiry-section-copy"><SectionEyebrow>AVAILABILITY ENQUIRY</SectionEyebrow><h2 className="section-heading">Start with your area.</h2><p>Share your location and what you need from home internet. We’ll prepare a message for you to send to our team.</p></div>
-          <EnquiryForm compact description="Add your area and a few details about the connection you are looking for." title="Ask about internet" submitLabel="Prepare enquiry" initialMessage="I would like to ask about internet availability at my address." />
-        </div>
-      </section>
+      <CallBand eyebrow="CHECK YOUR ADDRESS" heading="Call to check internet at your address." />
     </>
   );
 }
@@ -251,7 +265,7 @@ export function CableTvPage() {
             <h1 className="display-heading">Bring the whole room into the story.</h1>
             <p>Explore cable TV options and ask about the channels and viewing choices currently available in your area.</p>
             <TelemetryBadges items={["200+ HD channels", "Cloud DVR included", "6 simultaneous streams"]} />
-            <div className="hero-actions"><Button asChild size="lg"><Link to="/contact">Ask about TV service <ArrowRight /></Link></Button></div>
+            <div className="hero-actions"><CallButton size="lg" /></div>
           </div>
           <figure className="tv-hero-image photo-frame">
             <img src="/images/northline-movie-night.webp" alt="Friends and family enjoying a movie together in a cozy living room" fetchPriority="high" />
@@ -282,6 +296,8 @@ export function CableTvPage() {
         </div>
       </section>
 
+      <InterestPacks />
+
       <DvrBreakdown />
 
       <section className="tv-details site-container">
@@ -301,7 +317,7 @@ export function CableTvPage() {
       </section>
 
       <section className="cta-band">
-        <div className="cta-band-inner site-container"><div><SectionEyebrow>CHANNELS VARY BY AREA</SectionEyebrow><h2>Ask for the current line-up.</h2><p>Our team can discuss channel availability and cable TV options for your location.</p></div><Button asChild className="button-contrast" size="lg"><Link to="/contact">Contact us <ArrowUpRight /></Link></Button></div>
+        <div className="cta-band-inner site-container"><div><SectionEyebrow>CHANNELS VARY BY AREA</SectionEyebrow><h2>Ask for the current line-up.</h2><p>Our team can discuss channel availability and cable TV options for your location.</p></div><CallButton className="button-contrast" size="lg" /></div>
       </section>
     </>
   );
@@ -315,22 +331,24 @@ export function ContactPage() {
           <div className="contact-copy">
             <SectionEyebrow>CONTACT NORTHLINE</SectionEyebrow>
             <span className="page-index">OPEN CHANNEL / 05</span>
-            <h1 className="display-heading">Let’s get your questions connected.</h1>
-            <p>Ask about internet, cable TV or service availability. Share your location and our team can help you understand the next steps.</p>
+            <h1 className="display-heading">Let’s talk. Give us a call.</h1>
+            <p>Call to ask about internet, cable TV or service availability. Give us your address and our team will walk you through the next steps.</p>
             <figure className="contact-photo photo-frame">
               <img src="/images/northline-home.webp" alt="A couple relaxing in their living room and watching a program" loading="lazy" />
-              <figcaption><span>HOME IS WHERE IT CONNECTS</span><span>Start with a question</span></figcaption>
+              <figcaption><span>HOME IS WHERE IT CONNECTS</span><span>Start with a call</span></figcaption>
             </figure>
             <div className="contact-details">
-              <div className="contact-detail"><Radio aria-hidden="true" /><div><strong>Phone</strong><span>{COMPANY.phone}</span></div></div>
-              <div className="contact-detail"><ArrowUpRight aria-hidden="true" /><div><strong>Email</strong><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></div></div>
               <div className="contact-detail"><House aria-hidden="true" /><div><strong>Address</strong><span>{COMPANY.address}</span></div></div>
             </div>
-            <div className="contact-actions"><WhatsAppAction /></div>
           </div>
           <div className="contact-form-column">
-            <span className="contact-form-index">ENQUIRIES / 01</span>
-            <EnquiryForm description="Tell us where you are and what you would like to know. Your email app will prepare a draft for you to review." title="Send an enquiry" />
+            <span className="contact-form-index">CALL US / 01</span>
+            <div className="call-panel">
+              <p>Speak to our team</p>
+              <a className="call-panel-number" href={COMPANY.phoneHref}>{COMPANY.phone}</a>
+              <p>Tell us your address and we will confirm internet and cable TV options on the call.</p>
+              <CallButton className="button-contrast" size="lg" />
+            </div>
           </div>
         </div>
       </section>

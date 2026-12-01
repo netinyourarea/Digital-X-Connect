@@ -1,10 +1,9 @@
 export const COMPANY = {
   name: "Northline Connect",
-  phone: "XXX-XXX-XXXX",
-  email: "your-email@example.com",
+  phone: "(833) 201-3846",
+  phoneHref: "tel:+18332013846",
   address: "[Add business address]",
   serviceArea: "[Add your service area]",
-  whatsappNumber: "",
 };
 
 export const NAVIGATION = [
@@ -15,8 +14,3 @@ export const NAVIGATION = [
   { label: "Contact", to: "/contact" },
 ] as const;
 
-export function getWhatsAppHref(message: string) {
-  const digits = COMPANY.whatsappNumber.replace(/\D/g, "");
-  const text = encodeURIComponent(message);
-  return digits ? `https://wa.me/${digits}?text=${text}` : `https://wa.me/?text=${text}`;
-}
