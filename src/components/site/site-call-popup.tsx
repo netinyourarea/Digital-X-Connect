@@ -5,14 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { COMPANY } from "@/components/site/site-data";
 
-const DELAY_MS = 5000;
+const MIN_DELAY_MS = 10000;
+const MAX_DELAY_MS = 15000;
 
-/** Support call popup: opens 5 seconds after every page load or refresh. */
+/** Support call popup: opens 10-15 seconds after every page load or refresh. */
 export function CallPopup() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setOpen(true), DELAY_MS);
+    const delay = MIN_DELAY_MS + Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS);
+    const timer = window.setTimeout(() => setOpen(true), delay);
     return () => window.clearTimeout(timer);
   }, []);
 
