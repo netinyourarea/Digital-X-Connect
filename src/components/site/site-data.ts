@@ -1,7 +1,7 @@
 export const COMPANY = {
   name: "Digitalx Connects",
-  phone: "xxx-xxx-xxxx",
-  phoneHref: "tel:xxx-xxx-xxxx",
+  phone: "(888) 263-4012",
+  phoneHref: "tel:+18882634012",
   address: "[Add business address]",
   serviceArea: "[Add your service area]",
 };
